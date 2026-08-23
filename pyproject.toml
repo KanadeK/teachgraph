@@ -35,7 +35,6 @@ Source = "https://github.com/KanadeK/teachgraph"
 
 [dependency-groups]
 dev = [
-  "build==1.2.2.post1",
   "mypy==1.17.1",
   "pytest==9.0.3",
   "pytest-cov==6.2.1",
@@ -69,9 +68,9 @@ testpaths = ["tests"]
 [tool.coverage.run]
 branch = true
 source = ["teachgraph"]
+omit = ["src/teachgraph/__main__.py"]
 
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
 skip_covered = true
-

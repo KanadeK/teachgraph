@@ -131,6 +131,8 @@ def test_html_escapes_all_author_controlled_markup_and_has_no_javascript() -> No
     assert "<script" not in html.lower()
     assert "javascript:" not in html.lower()
     assert '<ol class="teaching-steps">' in html
+    assert '<li value="1">' not in html
+    assert html.count("<li") == 5
 
 
 def test_manifest_is_machine_readable_and_deterministic() -> None:

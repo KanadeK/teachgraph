@@ -151,6 +151,19 @@ def test_multiple_introducers_and_tier_dependencies_are_rejected() -> None:
     assert "E_TIER_DEPENDENCY" in diagnostic_codes(result)
 
 
+def test_multiple_introducers_remain_an_error_when_term_is_unused() -> None:
+    rules = (
+        make_rule("first_intro", introduces=("coin",)),
+        make_rule("second_intro", introduces=("coin",)),
+    )
+    spec = make_spec(rules, terms=(Term("coin", "Coin", "A token."),))
+
+    result = compile_spec(spec, "complete")
+
+    assert result.guide is None
+    assert diagnostic_codes(result) == ["W_UNUSED_TERM", "E_TERM_MULTI_INTRO"]
+
+
 def test_dependency_cycle_is_rejected() -> None:
     spec = make_spec(
         (

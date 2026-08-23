@@ -81,9 +81,7 @@ class _Reader:
             return None
         return cast(list[object], value)
 
-    def string(
-        self, obj: dict[str, object], key: str, path: str, *, optional: bool = False
-    ) -> str | None:
+    def string(self, obj: dict[str, object], key: str, path: str) -> str | None:
         if key not in obj:
             return None
         value = obj[key]
@@ -92,8 +90,6 @@ class _Reader:
             return None
         if not value.strip():
             self.error("E_VALUE", f"{path}.{key}", "Expected a non-empty string.")
-            return None
-        if optional and value == "":
             return None
         return value
 
@@ -151,8 +147,11 @@ def _parse_game(reader: _Reader, value: object) -> GameInfo | None:
     title = reader.string(obj, "title", path)
     tagline = reader.string(obj, "tagline", path)
     play_time = reader.integer(obj, "play_time_minutes", path, positive=True)
-    players_value = obj.get("players")
-    players_obj = reader.mapping(players_value, f"{path}.players", ("min", "max"))
+    players_obj = (
+        reader.mapping(obj["players"], f"{path}.players", ("min", "max"))
+        if "players" in obj
+        else None
+    )
     players: PlayerRange | None = None
     if players_obj is not None:
         minimum = reader.integer(players_obj, "min", f"{path}.players", positive=True)
@@ -238,7 +237,7 @@ def _parse_rules(reader: _Reader, values: list[object] | None) -> tuple[Rule, ..
         requires = reader.identifiers(obj, "requires", path)
         introduces = reader.identifiers(obj, "introduces", path)
         uses = reader.identifiers(obj, "uses", path)
-        reminder = reader.string(obj, "reminder", path, optional=True)
+        reminder = reader.string(obj, "reminder", path)
         if all(
             item is not None
             for item in (
@@ -317,7 +316,7 @@ def parse_spec_text(text: str) -> ParseResult:
     if schema_version is not None and schema_version != 1:
         reader.error("E_VALUE", "$.schema_version", "Only schema_version 1 is supported.")
 
-    game = _parse_game(reader, root.get("game"))
+    game = _parse_game(reader, root["game"]) if "game" in root else None
     sections = _parse_sections(reader, reader.array(root, "sections", "$"))
     terms = _parse_terms(reader, reader.array(root, "terms", "$"))
     rules = _parse_rules(reader, reader.array(root, "rules", "$"))

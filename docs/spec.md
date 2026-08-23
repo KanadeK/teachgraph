@@ -136,7 +136,7 @@ Graph codes:
 Warnings:
 
 - `W_UNUSED_TERM`: a declared term is never used.
-- `W_NO_REMINDER`: a selected turn/scoring/end rule has no player-aid reminder.
+- `W_NO_REMINDER`: a selected rule has no player-aid reminder.
 
 Build code:
 
@@ -162,4 +162,3 @@ Build code:
 - Paths from the spec are never executed or used as output filenames.
 - Markup-shaped text is escaped in HTML output.
 - A non-empty output directory is not overwritten.
-

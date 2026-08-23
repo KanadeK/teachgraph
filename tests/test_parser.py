@@ -131,3 +131,54 @@ def test_load_spec_reports_missing_file(tmp_path: Path) -> None:
 
     assert result.spec is None
     assert codes(result) == ["E_INPUT_IO"]
+
+
+def test_reject_malformed_json_with_location() -> None:
+    result = parse_spec_text('{"schema_version": 1,}')
+
+    assert result.spec is None
+    assert codes(result) == ["E_JSON_SYNTAX"]
+    assert "line 1" in result.diagnostics[0].message
+
+
+def test_reject_non_object_root_without_cascading_errors() -> None:
+    result = parse_spec_text("[]")
+
+    assert result.spec is None
+    assert codes(result) == ["E_TYPE"]
+    assert result.diagnostics[0].path == "$"
+
+
+def test_missing_nested_object_reports_required_field_without_type_cascade() -> None:
+    document = valid_document()
+    del document["game"]
+
+    result = parse_spec_text(json.dumps(document))
+
+    assert result.spec is None
+    assert codes(result) == ["E_REQUIRED"]
+    assert result.diagnostics[0].path == "$.game"
+
+
+def test_load_spec_rejects_non_utf8_json(tmp_path: Path) -> None:
+    source = tmp_path / "not-utf8.json"
+    source.write_bytes(b"\xff\xfe")
+
+    result = load_spec(source)
+
+    assert result.spec is None
+    assert codes(result) == ["E_JSON_SYNTAX"]
+
+
+def test_reject_duplicate_and_non_string_ids_inside_reference_array() -> None:
+    document = valid_document()
+    rules = document["rules"]
+    assert isinstance(rules, list)
+    rule = rules[0]
+    assert isinstance(rule, dict)
+    rule["requires"] = ["deliver", 4, "deliver"]
+
+    result = parse_spec_text(json.dumps(document))
+
+    assert result.spec is None
+    assert codes(result) == ["E_TYPE", "E_VALUE"]

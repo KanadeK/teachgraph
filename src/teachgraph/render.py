@@ -159,13 +159,14 @@ def _html_guide(guide: CompiledGuide) -> str:
     ]
     current_section: str | None = None
     for rule in guide.ordered_rules:
+        section_heading = ""
         if rule.section != current_section:
-            lines.append(f'<li value="1"><h3>{html.escape(sections[rule.section].title)}</h3></li>')
+            section_heading = f"<h3>{html.escape(sections[rule.section].title)}</h3>"
             current_section = rule.section
         tier = "" if rule.tier == "core" else f'<span class="tier">{rule.tier}</span> '
         lines.extend(
             (
-                f"<li>{tier}<strong>{html.escape(rule.title)}</strong>",
+                f"<li>{section_heading}{tier}<strong>{html.escape(rule.title)}</strong>",
                 f"<p>{html.escape(rule.explanation)}</p>",
             )
         )

@@ -177,7 +177,7 @@ def compile_spec(spec: GameSpec, profile: Profile) -> CompilationResult:
                     f"Term '{term_model.id}' is never used.",
                 )
             )
-        elif not term_introducers:
+        if term_users and not term_introducers:
             diagnostics.append(
                 Diagnostic(
                     "ERROR",
@@ -186,7 +186,7 @@ def compile_spec(spec: GameSpec, profile: Profile) -> CompilationResult:
                     f"Used term '{term_model.id}' has no introducing rule.",
                 )
             )
-        elif len(term_introducers) > 1:
+        if len(term_introducers) > 1:
             rule_list = ", ".join(rule.id for rule in term_introducers)
             diagnostics.append(
                 Diagnostic(
