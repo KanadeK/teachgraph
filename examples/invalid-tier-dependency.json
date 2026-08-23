@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "game": {
+    "title": "Tier Inversion",
+    "tagline": "A deliberately invalid profile dependency.",
+    "players": {"min": 2, "max": 2},
+    "play_time_minutes": 10
+  },
+  "sections": [{"id": "turn", "title": "Turn", "order": 10}],
+  "terms": [],
+  "rules": [
+    {
+      "id": "optional_setup",
+      "title": "Optional setup",
+      "explanation": "Only standard and complete profiles include this rule.",
+      "section": "turn",
+      "tier": "optional",
+      "order": 10,
+      "requires": [],
+      "introduces": [],
+      "uses": [],
+      "reminder": "Optional setup."
+    },
+    {
+      "id": "core_turn",
+      "title": "Core turn",
+      "explanation": "A core rule cannot require an optional rule.",
+      "section": "turn",
+      "tier": "core",
+      "order": 20,
+      "requires": ["optional_setup"],
+      "introduces": [],
+      "uses": [],
+      "reminder": "This fixture must fail."
+    }
+  ],
+  "walkthrough": []
+}

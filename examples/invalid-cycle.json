@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "game": {
+    "title": "Broken Loop",
+    "tagline": "A deliberately invalid dependency cycle.",
+    "players": {"min": 2, "max": 2},
+    "play_time_minutes": 10
+  },
+  "sections": [{"id": "turn", "title": "Turn", "order": 10}],
+  "terms": [],
+  "rules": [
+    {
+      "id": "alpha",
+      "title": "Alpha",
+      "explanation": "Alpha requires beta.",
+      "section": "turn",
+      "tier": "core",
+      "order": 10,
+      "requires": ["beta"],
+      "introduces": [],
+      "uses": [],
+      "reminder": "Alpha."
+    },
+    {
+      "id": "beta",
+      "title": "Beta",
+      "explanation": "Beta requires alpha.",
+      "section": "turn",
+      "tier": "core",
+      "order": 20,
+      "requires": ["alpha"],
+      "introduces": [],
+      "uses": [],
+      "reminder": "Beta."
+    }
+  ],
+  "walkthrough": []
+}

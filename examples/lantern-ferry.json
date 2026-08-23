@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "game": {
+    "title": "Lantern Ferry",
+    "tagline": "Carry moonlit cargo before the tide closes the harbor.",
+    "players": {"min": 2, "max": 4},
+    "play_time_minutes": 25
+  },
+  "sections": [
+    {"id": "goal", "title": "Goal", "order": 10},
+    {"id": "setup", "title": "Setup", "order": 20},
+    {"id": "turn", "title": "Your Turn", "order": 30},
+    {"id": "end", "title": "End of Game", "order": 40},
+    {"id": "scoring", "title": "Final Scoring", "order": 50}
+  ],
+  "terms": [
+    {
+      "id": "reputation",
+      "label": "Reputation",
+      "definition": "The points that determine the winner."
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor",
+      "definition": "A destination connected to the ferry route."
+    },
+    {
+      "id": "route",
+      "label": "Route",
+      "definition": "A line joining two neighboring harbors."
+    },
+    {
+      "id": "crate",
+      "label": "Crate",
+      "definition": "One cargo cube waiting at a harbor."
+    },
+    {
+      "id": "tide",
+      "label": "Tide",
+      "definition": "The arrow that sets the allowed sailing direction."
+    },
+    {
+      "id": "coin",
+      "label": "Coin",
+      "definition": "A token spent to sail a route."
+    },
+    {
+      "id": "ferry",
+      "label": "Ferry",
+      "definition": "Your wooden boat on the harbor map."
+    }
+  ],
+  "rules": [
+    {
+      "id": "win_game",
+      "title": "Build the best ferry service",
+      "explanation": "Earn reputation by delivering crates. The most reputation wins.",
+      "section": "goal",
+      "tier": "core",
+      "order": 10,
+      "requires": [],
+      "introduces": ["reputation"],
+      "uses": ["reputation"],
+      "reminder": "Delivered crates earn reputation; most reputation wins."
+    },
+    {
+      "id": "prepare_map",
+      "title": "Prepare the harbor map",
+      "explanation": "Place one crate at each harbor and point the tide arrow toward the moon icon.",
+      "section": "setup",
+      "tier": "core",
+      "order": 10,
+      "requires": [],
+      "introduces": ["harbor", "route", "crate", "tide"],
+      "uses": ["harbor", "route", "crate", "tide"],
+      "reminder": "Each harbor starts with one crate; set the tide toward the moon."
+    },
+    {
+      "id": "prepare_players",
+      "title": "Give each captain a ferry and coins",
+      "explanation": "Each player places a ferry at the lighthouse harbor and takes three coins.",
+      "section": "setup",
+      "tier": "core",
+      "order": 20,
+      "requires": ["prepare_map"],
+      "introduces": ["coin", "ferry"],
+      "uses": ["coin", "ferry", "harbor"],
+      "reminder": "Start at the lighthouse with three coins."
+    },
+    {
+      "id": "choose_route",
+      "title": "Choose a route",
+      "explanation": "Choose one route from your ferry to a neighboring harbor in the tide direction.",
+      "section": "turn",
+      "tier": "core",
+      "order": 10,
+      "requires": ["prepare_players"],
+      "introduces": [],
+      "uses": ["route", "ferry", "harbor", "tide"],
+      "reminder": "Choose one connected harbor in the tide direction."
+    },
+    {
+      "id": "pay_fare",
+      "title": "Pay the fare",
+      "explanation": "Return one coin to the supply for the chosen route.",
+      "section": "turn",
+      "tier": "core",
+      "order": 20,
+      "requires": ["choose_route"],
+      "introduces": [],
+      "uses": ["coin", "route"],
+      "reminder": "Pay one coin before sailing."
+    },
+    {
+      "id": "sail",
+      "title": "Sail to the next harbor",
+      "explanation": "Move your ferry along the chosen route, following the tide arrow.",
+      "section": "turn",
+      "tier": "core",
+      "order": 30,
+      "requires": ["pay_fare"],
+      "introduces": [],
+      "uses": ["ferry", "route", "harbor", "tide"],
+      "reminder": "Move one route in the tide direction."
+    },
+    {
+      "id": "deliver_cargo",
+      "title": "Deliver one crate",
+      "explanation": "Take one crate from the harbor you reached and gain one reputation.",
+      "section": "turn",
+      "tier": "core",
+      "order": 40,
+      "requires": ["sail"],
+      "introduces": [],
+      "uses": ["crate", "harbor", "reputation"],
+      "reminder": "Take one crate at arrival and gain one reputation."
+    },
+    {
+      "id": "storm_current",
+      "title": "Storm current",
+      "explanation": "After sailing, you may pay a second coin to ignore the tide once.",
+      "section": "turn",
+      "tier": "advanced",
+      "order": 50,
+      "requires": ["sail"],
+      "introduces": [],
+      "uses": ["coin", "ferry", "tide"],
+      "reminder": "Advanced: pay one extra coin to ignore the tide once."
+    },
+    {
+      "id": "refill_crates",
+      "title": "Refill the empty harbor",
+      "explanation": "Place a new crate at the harbor you left, then pass the turn clockwise.",
+      "section": "turn",
+      "tier": "core",
+      "order": 60,
+      "requires": ["deliver_cargo"],
+      "introduces": [],
+      "uses": ["crate", "harbor"],
+      "reminder": "Refill the harbor you left, then pass the turn."
+    },
+    {
+      "id": "festival_bonus",
+      "title": "Festival harbor bonus",
+      "explanation": "A delivery to the lantern-marked harbor gains one extra reputation.",
+      "section": "turn",
+      "tier": "optional",
+      "order": 70,
+      "requires": ["deliver_cargo"],
+      "introduces": [],
+      "uses": ["harbor", "reputation"],
+      "reminder": "Optional: lantern harbors grant +1 reputation."
+    },
+    {
+      "id": "end_game",
+      "title": "Finish when the supply empties",
+      "explanation": "When the crate supply empties, finish the current round.",
+      "section": "end",
+      "tier": "core",
+      "order": 10,
+      "requires": ["deliver_cargo"],
+      "introduces": [],
+      "uses": ["crate"],
+      "reminder": "Empty crate supply: finish the current round."
+    },
+    {
+      "id": "final_scoring",
+      "title": "Resolve the winner",
+      "explanation": "The player with the most reputation wins; tied players share the victory.",
+      "section": "scoring",
+      "tier": "core",
+      "order": 10,
+      "requires": ["end_game"],
+      "introduces": [],
+      "uses": ["reputation"],
+      "reminder": "Most reputation wins; ties share the victory."
+    }
+  ],
+  "walkthrough": [
+    {
+      "title": "Choose and pay",
+      "instruction": "Point to a route in the tide direction and return one coin.",
+      "rules": ["choose_route", "pay_fare"]
+    },
+    {
+      "title": "Sail and deliver",
+      "instruction": "Move the ferry, take the destination crate, and gain one reputation.",
+      "rules": ["sail", "deliver_cargo"]
+    },
+    {
+      "title": "Reset the table state",
+      "instruction": "Refill the harbor you left and pass the turn clockwise.",
+      "rules": ["refill_crates"]
+    }
+  ]
+}

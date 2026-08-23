@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "game": {
+    "title": "Missing Vocabulary",
+    "tagline": "A deliberately invalid term reference.",
+    "players": {"min": 2, "max": 2},
+    "play_time_minutes": 10
+  },
+  "sections": [{"id": "turn", "title": "Turn", "order": 10}],
+  "terms": [],
+  "rules": [
+    {
+      "id": "spend_ghost_coin",
+      "title": "Spend a ghost coin",
+      "explanation": "This references a term that was never declared.",
+      "section": "turn",
+      "tier": "core",
+      "order": 10,
+      "requires": [],
+      "introduces": [],
+      "uses": ["ghost_coin"],
+      "reminder": "This fixture must fail."
+    }
+  ],
+  "walkthrough": []
+}
