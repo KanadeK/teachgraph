@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "teachgraph"
+version = "0.1.0"
+description = "Compile dependency-aware board-game rules into teaching guides and player aids."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { file = "LICENSE" }
+authors = [{ name = "KanadeK" }]
+keywords = ["board-games", "rulebook", "teaching", "dependency-graph", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Games/Entertainment :: Board Games",
+]
+dependencies = []
+
+[project.scripts]
+teachgraph = "teachgraph.cli:entrypoint"
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/teachgraph"
+Documentation = "https://github.com/KanadeK/teachgraph#readme"
+Issues = "https://github.com/KanadeK/teachgraph/issues"
+Source = "https://github.com/KanadeK/teachgraph"
+
+[dependency-groups]
+dev = [
+  "build==1.2.2.post1",
+  "mypy==1.17.1",
+  "pytest==9.0.3",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teachgraph"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "S", "C4", "PIE"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/**/*.py" = ["S603"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["teachgraph"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers -p no:cacheprovider"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["teachgraph"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
