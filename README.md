@@ -3,7 +3,7 @@
 [![CI](https://github.com/KanadeK/teachgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/teachgraph/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/teachgraph)](https://github.com/KanadeK/teachgraph/releases)
 [![Python](https://img.shields.io/badge/Python-3.11--3.14-3776AB)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 [简体中文](docs/README.zh-CN.md)
 
@@ -162,5 +162,5 @@ local threat model and private vulnerability reporting route.
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE)
 
